@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="home-flat-layout">
+  <aside class="home-sidebar home-sidebar-slim panel">
+    <div class="home-sidebar-head">模型分类导航</div>
+    {% for group in home_categories %}
+    <div class="home-side-group home-side-group-compact">
+      <div class="home-side-title">{{ group.title }}</div>
+      <p class="home-side-desc home-side-desc-compact">{{ group.desc }}</p>
+      <div class="home-side-sublist home-side-sublist-compact">
+        {% for sub in group.subgroups %}
+        <button class="home-side-subitem home-side-subitem-compact home-side-filter-btn" type="button" data-filter-group="{{ sub.title }}" aria-pressed="false">
+          <span>{{ sub.title }}</span>
+          <strong>{{ sub.count }}</strong>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </aside>
+
+  <section class="home-strips panel">
+    <div class="model-strip-grid">
+      {% for section in home_sections %}
+        {% if section.layout == 'triple-subgroups' %}
+          {% for triple in section.triples %}
+            {% for item in triple['items'] %}
+            <a class="model-strip-card" href="/model/{{ item.slug }}" data-model-group="{{ triple.subgroup_title }}">
+              <span class="model-strip-iconwrap"><img src="{{ url_for('static', filename=item.icon) }}" alt="{{ item.cn_name }} 图标" class="model-strip-icon" /></span>
+              <span class="model-strip-name-cn">{{ item.cn_name }}</span>
+              <span class="model-strip-name-en">（{{ item.en_name }}）</span>
+              <span class="model-strip-summary">{{ item.summary }}</span>
+            </a>
+            {% endfor %}
+          {% endfor %}
+        {% else %}
+          {% for item in section['items'] %}
+          <a class="model-strip-card" href="/model/{{ item.slug }}" data-model-group="{{ section.subgroup_title }}">
+            <span class="model-strip-iconwrap"><img src="{{ url_for('static', filename=item.icon) }}" alt="{{ item.cn_name }} 图标" class="model-strip-icon" /></span>
+            <span class="model-strip-name-cn">{{ item.cn_name }}</span>
+            <span class="model-strip-name-en">（{{ item.en_name }}）</span>
+            <span class="model-strip-summary">{{ item.summary }}</span>
+          </a>
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</section>
+{% endblock %}

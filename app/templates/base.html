@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeachViz Lab</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-main">
+    <div class="topbar-left">
+      <a class="brand" href="/">TeachViz Lab</a>
+      <nav class="nav-links">
+      <a class="nav-pill" href="/">首页</a>
+      <div class="nav-dropdown">
+        <button class="nav-pill nav-drop-btn" type="button">模型导航</button>
+        <div class="nav-drop-menu nav-drop-menu-rich">
+          <div class="nav-drop-group nav-drop-group-wide">
+            <div class="nav-drop-title">无监督学习模型</div>
+            {% for sub_title, items in nav_models.unsupervised.items() %}
+            <div class="nav-subgroup">
+              <div class="nav-subtitle">{{ sub_title }}</div>
+              <div class="nav-sublinks">
+                {% for item in items %}<a href="/model/{{ item.slug }}">{{ item.nav_name }}</a>{% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="nav-drop-group nav-drop-group-wide">
+            <div class="nav-drop-title">监督学习模型</div>
+            {% for sub_title, items in nav_models.supervised.items() %}
+            <div class="nav-subgroup">
+              <div class="nav-subtitle">{{ sub_title }}</div>
+              <div class="nav-sublinks">
+                {% for item in items %}<a href="/model/{{ item.slug }}">{{ item.nav_name }}</a>{% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      </nav>
+      <div class="ml-brief nav-inline-brief">机器学习模型是从数据中学习规律并用于分类、回归、聚类、降维或生成任务的数学与计算方法。</div>
+    </div>
+    <div class="top-actions">
+      <div class="search-wrap">
+        <input id="global-search" type="text" placeholder="搜索模型并跳转，如：随机森林 / SVM / 主成分分析" />
+        <div id="search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle" class="pill-btn" type="button" aria-live="polite">夜间模式</button>
+    </div>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <script src="https://app.qiaoqiaoyun.com/chat/chat.js" id="e7e007dd52f67fe36365eff636bbffbd"></script>
+  <script>
+    createAiChat({
+      appId: "2033807351588327425",
+      iconPosition: "bottom-right"
+    });
+  </script>
+  <script>window.MODEL_INDEX = {{ models|tojson }};</script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

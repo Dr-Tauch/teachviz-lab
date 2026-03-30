@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="detail-shell" data-model-slug="{{ model.slug }}" data-model-meta='{{ model|tojson|safe }}'>
+  <div class="detail-header hero-card detail-intro-card">
+    <div class="detail-intro-inline" title="{{ '无监督学习模型' if model.type == 'unsupervised' else '监督学习模型' }} · {{ model.category }} · {{ model.name }}：{{ model.summary }}">
+      {{ '无监督学习模型' if model.type == 'unsupervised' else '监督学习模型' }} · {{ model.category }} · {{ model.name }}：{{ model.summary }}
+    </div>
+  </div>
+
+  <section class="workspace-grid detail-workspace-grid">
+    <div class="panel chart-panel chart-panel-combined">
+      <div class="panel-head">
+        <span>可视化图表展示区</span>
+        <span id="metric-box" class="metric-pill">待生成</span>
+      </div>
+      <div id="chart-area" class="chart-area compact-chart-area"></div>
+      <div id="chart-message" class="chart-message">点击“开始生成”查看当前模型的可视化图表与解释。</div>
+      <div class="inline-principle-block">
+        <div class="inline-principle-title">模型原理详解</div>
+        <div class="principle-text principle-rich inline-principle-text">{{ model.principle|replace('\n', ' ')|safe }}</div>
+      </div>
+    </div>
+
+    <div class="detail-side-stack">
+      <div class="panel controls-panel">
+        <div class="panel-head"><span>参数控制区</span></div>
+        <div class="param-guide">修改参数后，点击“开始生成”。可以清楚观察参数变化会如何影响图表。</div>
+        <div id="param-container"></div>
+        <div class="upload-group">
+          <label class="upload-label">上传本地 CSV 数据</label>
+          <input id="csv-file" type="file" accept=".csv" />
+          <div class="upload-tip">说明：分类任务默认取最后一列为标签；回归任务默认取最后一列为目标值；无监督任务默认使用全部数值列。如果上传数据不适用于当前模型，左侧可视化区域会给出提示。</div>
+        </div>
+        <div class="ctrl-buttons">
+          <button id="reset-btn" class="ghost-btn">重置参数</button>
+          <button id="generate-btn-2" class="accent-btn">开始生成</button>
+        </div>
+      </div>
+
+      <div class="panel code-panel">
+        <div class="panel-head"><span>Python 代码同步展示区</span></div>
+        <div class="code-intro">下面展示的是当前左侧可视化图表所对应的 Python 代码。其中被高亮的部分表示会随着你调节参数而改变。</div>
+        <pre id="code-block" class="code-block"># 生成图表后将在此展示当前可视化所对应的 Python 代码</pre>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/detail.js') }}"></script>
+{% endblock %}
